@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jordan Mackay — Author & Journalist</title>
+  <meta name="description" content="Jordan Mackay is a James Beard Award–winning author and journalist. He has written ten books on wine, food, and culture." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1a18;
+      --ink-mid: #4a4a46;
+      --ink-muted: #8a8a84;
+      --rule: #d8d6cf;
+      --bg: #faf9f6;
+      --bg-warm: #f3f1ea;
+      --accent: #8b3a2a;
+      --serif: 'EB Garamond', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--rule);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .nav-name {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    section:last-child { border-bottom: none; }
+
+    .section-eyebrow {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    /* ── Hero ── */
+    #hero {
+      padding: 6rem 0 5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 200px;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .hero-text h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .hero-text h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-byline {
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-bio {
+      font-size: 18px;
+      line-height: 1.75;
+      color: var(--ink-mid);
+    }
+
+    .hero-photo {
+      width: 200px;
+      height: 260px;
+      background: var(--bg-warm);
+      border: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: var(--ink-muted);
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .hero-photo svg {
+      width: 32px;
+      height: 32px;
+      stroke: var(--rule);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    /* ── Books ── */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 2rem 1.5rem;
+    }
+
+    .book {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .book-cover {
+      width: 100%;
+      aspect-ratio: 2/3;
+      background: var(--bg-warm);
+      border: 1px solid var(--rule);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .book-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .book-cover-placeholder {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-align: center;
+      padding: 1rem;
+      line-height: 1.4;
+    }
+
+    .book-title {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 0.25rem;
+    }
+
+    .book-meta {
+      font-family: var(--sans);
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .book-badge {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 2px 6px;
+      margin-bottom: 0.5rem;
+      align-self: flex-start;
+    }
+
+    /* ── Writing ── */
+    .clips-intro {
+      font-size: 17px;
+      color: var(--ink-mid);
+      margin-bottom: 2.5rem;
+      font-style: italic;
+    }
+
+    .clip {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: baseline;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--rule);
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.15s;
+    }
+
+    .clip:first-of-type { border-top: 1px solid var(--rule); }
+    .clip:hover .clip-title { color: var(--accent); }
+
+    .clip-title {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-style: italic;
+      color: var(--ink);
+      transition: color 0.15s;
+      line-height: 1.4;
+    }
+
+    .clip-pub {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* ── Speaking ── */
+    .speaking-body {
+      font-size: 18px;
+      color: var(--ink-mid);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .topic-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem 2rem;
+    }
+
+    .topic-list li {
+      font-family: var(--serif);
+      font-size: 16px;
+      color: var(--ink-mid);
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .topic-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 14px;
+    }
+
+    /* ── Contact ── */
+    #contact .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-label {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-value {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    .contact-value a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact-value a:hover { text-decoration: underline; }
+
+    .contact-block { margin-bottom: 2rem; }
+
+    .contact-note {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 2rem;
+      text-align: center;
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-photo { width: 100%; height: 220px; }
+      .topic-list { grid-template-columns: 1fr; }
+      #contact .container { grid-template-columns: 1fr; gap: 2rem; }
+      nav { padding: 0 1rem; }
+      .nav-links { gap: 1.25rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-name">Jordan Mackay</a>
+    <ul class="nav-links">
+      <li><a href="#books">Books</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#speaking">Speaking</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <p class="hero-byline">Author · Journalist · James Beard Award Winner</p>
+          <h1>Writing about what we <em>eat, drink,</em> and why it matters.</h1>
+          <p class="hero-bio">Jordan Mackay is a James Beard Award–winning author and journalist who has written ten books on wine, food, and culture. He is the wine columnist for <em>Covey Rise</em>, a celebrated upland lifestyle magazine, and has contributed to <em>Food & Wine</em>, <em>The New York Times</em>, the <em>Los Angeles Times</em>, <em>Decanter</em>, and others. He is based in the Hudson Valley.</p>
+        </div>
+        <div class="hero-photo">
+          <!-- Replace this div with: <img src="photo.jpg" alt="Jordan Mackay" /> -->
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="6"/><path d="M4 28c0-6.627 5.373-12 12-12s12 5.373 12 12"/></svg>
+          Add your photo here
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Books -->
+  <section id="books">
+    <div class="container">
+      <p class="section-eyebrow">Books</p>
+      <div class="books-grid">
+
+        <div class="book">
+          <span class="book-badge">Forthcoming</span>
+          <div class="book-cover">
+            <img src="chartreuse.jpg" alt="The Little Green Book on Chartreuse cover" />
+          </div>
+          <p class="book-title">The Little Green Book on Chartreuse</p>
+          <p class="book-meta">Ten Speed Press · November 2026</p>
+        </div>
+
+        <div class="book">
+          <div class="book-cover">
+            <img src="franklin-bbq.jpg" alt="Franklin Barbecue cover" />
+          </div>
+          <p class="book-title">Franklin Barbecue: A Meat-Smoking Manifesto</p>
+          <p class="book-meta">Ten Speed Press · with Aaron Franklin</p>
+        </div>
+
+        <div class="book">
+          <div class="book-cover">
+            <img src="franklin-steak.jpg" alt="Franklin Steak cover" />
+          </div>
+          <p class="book-title">Franklin Steak: Dry-Aged. Live-Fired. Pure Beef.</p>
+          <p class="book-meta">Ten Speed Press · with Aaron Franklin</p>
+        </div>
+
+        <div class="book">
+          <div class="book-cover">
+            <img src="atlas.jpg" alt="The Sommelier's Atlas of Taste cover" />
+          </div>
+          <p class="book-title">The Sommelier's Atlas of Taste</p>
+          <p class="book-meta">Ten Speed Press · with Rajat Parr</p>
+        </div>
+
+        <div class="book">
+          <div class="book-cover">
+            <img src="maison.jpg" alt="The Maison Premiere Almanac cover" />
+          </div>
+          <p class="book-title">The Maison Premiere Almanac</p>
+          <p class="book-meta">Ten Speed Press</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Writing -->
+  <section id="writing">
+    <div class="container">
+      <p class="section-eyebrow">Writing</p>
+      <p class="clips-intro">Jordan is the wine columnist for <em>Covey Rise</em> magazine and writes occasionally for national publications. He has contributed to <em>Food & Wine</em>, <em>The New York Times</em>, the <em>Los Angeles Times</em>, <em>Decanter</em>, <em>Punch</em>, <em>Outside</em>, and others. A selection of pieces from across his career:
+
+      <a class="clip" href="https://www.foodandwine.com/recipes/how-to-plan-long-lunch-menu-wine-pairings" target="_blank" rel="noopener">
+        <span class="clip-title">How to Plan a Long Lunch Menu with Wine Pairings</span>
+        <span class="clip-pub">Food & Wine</span>
+      </a>
+
+      <a class="clip" href="https://www.nytimes.com/2011/07/13/dining/austins-very-own-martini.html" target="_blank" rel="noopener">
+        <span class="clip-title">Austin's Very Own Martini</span>
+        <span class="clip-pub">New York Times</span>
+      </a>
+
+      <a class="clip" href="https://punchdrink.com/articles/beyond-carbonic-maceration-cru-beaujolais-jean-paul-brun/" target="_blank" rel="noopener">
+        <span class="clip-title">Beyond Carbonic Maceration: The Cru Beaujolais of Jean-Paul Brun</span>
+        <span class="clip-pub">Punch</span>
+      </a>
+
+      <a class="clip" href="https://www.outsideonline.com/food/cooking-equipment/nomad-grill-smoker-review/" target="_blank" rel="noopener">
+        <span class="clip-title">The Nomad Grill & Smoker Review</span>
+        <span class="clip-pub">Outside</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- Speaking -->
+  <section id="speaking">
+    <div class="container">
+      <p class="section-eyebrow">Speaking & Moderation</p>
+      <p class="speaking-body">Jordan is an experienced moderator and speaker, having led panels and conversations at wine industry events, food festivals, trade conferences, and cultural gatherings. He brings deep subject knowledge and a journalist's instinct for drawing out what's most interesting — whether on a stage with winemakers, chefs, or architects. He is available for panels, keynotes, and moderated conversations on topics including:</p>
+      <ul class="topic-list">
+        <li>American wine and its identity</li>
+        <li>The culture and history of barbecue</li>
+        <li>Wine and food pairing</li>
+        <li>Spirits: Chartreuse, vermouth, gin</li>
+        <li>Wine regions: France, Italy, Greece</li>
+        <li>The craft of food and wine writing</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div>
+        <p class="section-eyebrow">Contact</p>
+        <div class="contact-block">
+          <p class="contact-label">Email</p>
+          <p class="contact-value"><a href="mailto:j@jordanmackay.com">j@jordanmackay.com</a></p>
+        </div>
+      </div>
+      <div>
+        <p class="contact-note">Jordan is primarily focused on book projects and welcomes inquiries from publishers, editors, and collaborators. He is also available for speaking engagements and moderation. A Substack is forthcoming — watch this space.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Jordan Mackay</p>
+  </footer>
+
+</body>
+</html>
