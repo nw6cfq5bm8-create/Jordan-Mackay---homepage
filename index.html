@@ -226,18 +226,25 @@
       letter-spacing: 0.04em;
     }
 
+    .book-cover-wrap {
+      position: relative;
+      width: 100%;
+      margin-bottom: 0.75rem;
+    }
+
     .book-badge {
-      display: inline-block;
+      position: absolute;
+      top: 8px;
+      left: 8px;
       font-family: var(--sans);
       font-size: 10px;
       font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      padding: 2px 6px;
-      margin-bottom: 0.5rem;
-      align-self: flex-start;
+      color: #fff;
+      background: var(--accent);
+      padding: 3px 7px;
+      z-index: 1;
     }
 
     /* ── Writing ── */
@@ -417,41 +424,81 @@
       <div class="books-grid">
 
         <div class="book">
-          <span class="book-badge">Forthcoming</span>
-          <div class="book-cover">
-            <img src="chartreuse.jpg" alt="The Little Green Book on Chartreuse cover" />
+          <div class="book-cover-wrap">
+            <span class="book-badge">Forthcoming</span>
+            <div class="book-cover">
+              <img src="chartreuse.jpg" alt="The Little Green Book on Chartreuse cover" />
+            </div>
           </div>
           <p class="book-title">The Little Green Book on Chartreuse</p>
           <p class="book-meta">Ten Speed Press · November 2026</p>
         </div>
 
         <div class="book">
-          <div class="book-cover">
-            <img src="franklin-bbq.jpg" alt="Franklin Barbecue cover" />
+          <div class="book-cover-wrap">
+            <div class="book-cover">
+              <img src="franklin-smoke.jpg" alt="Franklin Smoke cover" />
+            </div>
+          </div>
+          <p class="book-title">Franklin Smoke: Wood. Fire. Food.</p>
+          <p class="book-meta">Ten Speed Press · with Aaron Franklin</p>
+        </div>
+
+        <div class="book">
+          <div class="book-cover-wrap">
+            <div class="book-cover">
+              <img src="franklin-bbq.jpg" alt="Franklin Barbecue cover" />
+            </div>
           </div>
           <p class="book-title">Franklin Barbecue: A Meat-Smoking Manifesto</p>
           <p class="book-meta">Ten Speed Press · with Aaron Franklin</p>
         </div>
 
         <div class="book">
-          <div class="book-cover">
-            <img src="franklin-steak.jpg" alt="Franklin Steak cover" />
+          <div class="book-cover-wrap">
+            <div class="book-cover">
+              <img src="franklin-steak.jpg" alt="Franklin Steak cover" />
+            </div>
           </div>
           <p class="book-title">Franklin Steak: Dry-Aged. Live-Fired. Pure Beef.</p>
           <p class="book-meta">Ten Speed Press · with Aaron Franklin</p>
         </div>
 
         <div class="book">
-          <div class="book-cover">
-            <img src="atlas.jpg" alt="The Sommelier's Atlas of Taste cover" />
+          <div class="book-cover-wrap">
+            <div class="book-cover">
+              <img src="atlas.jpg" alt="The Sommelier's Atlas of Taste cover" />
+            </div>
           </div>
           <p class="book-title">The Sommelier's Atlas of Taste</p>
           <p class="book-meta">Ten Speed Press · with Rajat Parr</p>
         </div>
 
         <div class="book">
-          <div class="book-cover">
-            <img src="maison.jpg" alt="The Maison Premiere Almanac cover" />
+          <div class="book-cover-wrap">
+            <div class="book-cover">
+              <img src="secrets-of-the-sommeliers.jpg" alt="Secrets of the Sommeliers cover" />
+            </div>
+          </div>
+          <p class="book-title">Secrets of the Sommeliers</p>
+          <p class="book-meta">Ten Speed Press · with Rajat Parr</p>
+        </div>
+
+        <div class="book">
+          <div class="book-cover-wrap">
+            <div class="book-cover">
+              <img src="passion-for-pinot.jpg" alt="Passion for Pinot cover" />
+            </div>
+          </div>
+          <p class="book-title">Passion for Pinot</p>
+          <p class="book-meta">Ten Speed Press</p>
+        </div>
+
+        <div class="book">
+          <div class="book-cover-wrap">
+            <div class="book-cover">
+              <img src="maison.jpg" alt="The Maison Premiere Almanac cover" />
+            </div>
           </div>
           <p class="book-title">The Maison Premiere Almanac</p>
           <p class="book-meta">Ten Speed Press</p>
