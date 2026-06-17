@@ -131,8 +131,8 @@
 
     .hero-byline {
       font-family: var(--sans);
-      font-size: 12px;
-      letter-spacing: 0.1em;
+      font-size: 11px;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ink-muted);
       margin-bottom: 1.75rem;
@@ -253,6 +253,8 @@
       color: var(--ink-mid);
       margin-bottom: 2.5rem;
       font-style: italic;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--rule);
     }
 
     .clip {
@@ -267,14 +269,14 @@
       transition: color 0.15s;
     }
 
-    .clip:first-of-type { border-top: 1px solid var(--rule); }
+    .clip:first-of-type { border-top: none; }
     .clip:hover .clip-title { color: var(--accent); }
 
     .clip-title {
       font-family: var(--serif);
       font-size: 17px;
       font-style: italic;
-      color: var(--ink);
+      color: #2a2a27;
       transition: color 0.15s;
       line-height: 1.4;
     }
