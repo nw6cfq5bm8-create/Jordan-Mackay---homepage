@@ -251,10 +251,14 @@
     .clips-intro {
       font-size: 17px;
       color: var(--ink-mid);
-      margin-bottom: 2.5rem;
+      margin-bottom: 0;
       font-style: italic;
       padding-bottom: 2.5rem;
-      border-bottom: 1px solid var(--rule);
+    }
+
+    .clips-list {
+      border-top: 2px solid var(--rule);
+      margin-top: 0;
     }
 
     .clip {
@@ -269,14 +273,13 @@
       transition: color 0.15s;
     }
 
-    .clip:first-of-type { border-top: none; }
     .clip:hover .clip-title { color: var(--accent); }
 
     .clip-title {
       font-family: var(--serif);
       font-size: 17px;
       font-style: italic;
-      color: #2a2a27;
+      color: #1a1a18;
       transition: color 0.15s;
       line-height: 1.4;
     }
@@ -514,6 +517,7 @@
       <p class="section-eyebrow">Writing</p>
       <p class="clips-intro">Jordan is the wine columnist for <em>Covey Rise</em> magazine and writes occasionally for national publications. He has contributed to <em>Food & Wine</em>, <em>The New York Times</em>, the <em>Los Angeles Times</em>, <em>Decanter</em>, <em>Punch</em>, <em>Outside</em>, and others. A selection of pieces from across his career:
 
+      <div class="clips-list">
       <a class="clip" href="https://www.foodandwine.com/recipes/how-to-plan-long-lunch-menu-wine-pairings" target="_blank" rel="noopener">
         <span class="clip-title">How to Plan a Long Lunch Menu with Wine Pairings</span>
         <span class="clip-pub">Food & Wine</span>
@@ -533,6 +537,7 @@
         <span class="clip-title">The Nomad Grill & Smoker Review</span>
         <span class="clip-pub">Outside</span>
       </a>
+      </div>
 
     </div>
   </section>
